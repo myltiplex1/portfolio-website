@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CardioPulse, a wearable digital stethoscope | Enoch Soyinka</title>
+  <meta name="description" content="CardioPulse listens to the heart from a strap on the chest and shows what a machine learning model hears on a live dashboard. I designed and built it for my B.Sc. thesis.">
+  <meta property="og:title" content="CardioPulse, a wearable digital stethoscope | Enoch Soyinka">
+  <meta property="og:description" content="CardioPulse listens to the heart from a strap on the chest and shows what a machine learning model hears on a live dashboard. I designed and built it for my B.Sc. thesis.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://enoch-soyinka.vercel.app/projects/cardiopulse.html">
+  <meta property="og:image" content="https://enoch-soyinka.vercel.app/media/cardiopulse.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313234a'/%3E%3Cpath d='M4 17h6l2-7 4 14 3-10 2 3h7' fill='none' stroke='%23f2b765' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; }
+    catch (e) { document.documentElement.dataset.theme = "light"; }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="../index.html">Enoch Soyinka</a>
+      <nav aria-label="Main">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#papers">Papers</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme" type="button">Dark mode</button>
+    </div>
+  </header>
+
+  <main id="main" class="project">
+    <div class="wrap">
+      <header>
+        <a href="../index.html#projects">All projects</a>
+        <h1>CardioPulse, a wearable digital stethoscope</h1>
+        <p class="lead">CardioPulse listens to the heart from a strap on the chest and shows what a machine learning model hears on a live dashboard. I designed and built it for my B.Sc. thesis.</p>
+        <p class="links"><a href="https://github.com/myltiplex1/CardioPulseV2">Code and build guide</a></p>
+      </header>
+      <article>
+        <div class="main-shot">
+          <img src="../media/cardiopulse.jpg" width="1200" height="909" alt="The CardioPulse prototype, a black box wired to a stethoscope chestpiece on a strap">
+        </div>
+        <div class="story">
+          <div>
+            <h2>The problem</h2>
+            <p>Listening to the heart with a stethoscope is quick and cheap, but it takes years of training to do it well. Nigeria has few heart specialists for its population, so many people have no one nearby who can interpret what a stethoscope picks up.</p>
+            <p>I wanted to see how far a low-cost device could go toward helping with that first check.</p>
+            <h2>How it works</h2>
+            <ol class="steps">
+              <li><strong>Pick up the sound</strong>A small digital microphone sits inside the tubing of an ordinary stethoscope chestpiece, which an elastic strap holds in place over the heart.</li>
+              <li><strong>Send it over Wi-Fi</strong>An ESP32-S3 board streams the sound to a computer, together with motion data that shows when the wearer is moving.</li>
+              <li><strong>Clean the signal</strong>The computer removes short clicks and filters out sounds that are too low or too high to come from the heart.</li>
+              <li><strong>Classify it</strong>Two neural networks look at each three-second window and decide between normal, murmur, extra beat and noise. If they are not confident enough, the result is shown as uncertain.</li>
+              <li><strong>Show the result</strong>A live dashboard shows the classification, the estimated heart rate, the signal quality and the waveform.</li>
+            </ol>
+            <h2>What it can't do yet</h2>
+            <p>CardioPulse is a research prototype and must not be used for diagnosis. The model has been tested only on a public heart sound dataset, so its accuracy on recordings from the device itself is still unknown. Collecting labeled recordings with the device is the next step.</p>
+          </div>
+          <dl class="facts">
+            <div><dt>My role</dt><dd>Everything, from the hardware and embedded software to the models and dashboard</dd></div>
+            <div><dt>Type</dt><dd>B.Sc. thesis project</dd></div>
+            <div><dt>Hardware</dt><dd>ESP32-S3, INMP441 microphone, MPU6050 motion sensor</dd></div>
+            <div><dt>Software</dt><dd>C++, Python, TensorFlow, Streamlit</dd></div>
+          </dl>
+        </div>
+        <div class="demo boxed" data-demo="heart" data-base="../"></div>
+
+        <div class="gallery">
+          <figure>
+            <img src="../media/cardiopulse-inside.jpg" width="1000" height="1000" alt="Inside the box: the ESP32-S3 board, the motion sensor and the power converter" loading="lazy">
+            <figcaption>Inside the box: the ESP32-S3 board, the motion sensor and the power converter</figcaption>
+          </figure>
+          <figure>
+            <img src="../media/cardiopulse-dashboard.jpg" width="1342" height="584" alt="The live dashboard, with the current result on the left and the probability of each class on the right" loading="lazy">
+            <figcaption>The live dashboard, with the current result on the left and the probability of each class on the right</figcaption>
+          </figure>
+        </div>
+
+      </article>
+      <p class="next">Next project<br><a href="fruitsort.html">FruitSort, a robotic arm that sorts fruit</a></p>
+    </div>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p>I am happy to talk about research, work or a project you have in mind.</p>
+      <a class="mail" href="mailto:timflash111@gmail.com">timflash111@gmail.com</a>
+      <p class="links"><a href="https://github.com/myltiplex1">GitHub</a> <a href="https://www.linkedin.com/in/enoch-soyinka-8a7454208">LinkedIn</a> <a href="../Enoch_Soyinka_CV.pdf">Download my CV</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script src="../demos.js"></script>
+</body>
+</html>

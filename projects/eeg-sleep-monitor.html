@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portable EEG recorder for sleep monitoring | Enoch Soyinka</title>
+  <meta name="description" content="This small, battery-powered recorder measures brain activity during sleep, and the app I wrote for it, NeuroNap, turns the recording into sleep stages that anyone can understand.">
+  <meta property="og:title" content="Portable EEG recorder for sleep monitoring | Enoch Soyinka">
+  <meta property="og:description" content="This small, battery-powered recorder measures brain activity during sleep, and the app I wrote for it, NeuroNap, turns the recording into sleep stages that anyone can understand.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://enoch-soyinka.vercel.app/projects/eeg-sleep-monitor.html">
+  <meta property="og:image" content="https://enoch-soyinka.vercel.app/media/eeg-recorder.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313234a'/%3E%3Cpath d='M4 17h6l2-7 4 14 3-10 2 3h7' fill='none' stroke='%23f2b765' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; }
+    catch (e) { document.documentElement.dataset.theme = "light"; }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="../index.html">Enoch Soyinka</a>
+      <nav aria-label="Main">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#papers">Papers</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme" type="button">Dark mode</button>
+    </div>
+  </header>
+
+  <main id="main" class="project">
+    <div class="wrap">
+      <header>
+        <a href="../index.html#projects">All projects</a>
+        <h1>Portable EEG recorder for sleep monitoring</h1>
+        <p class="lead">This small, battery-powered recorder measures brain activity during sleep, and the app I wrote for it, NeuroNap, turns the recording into sleep stages that anyone can understand.</p>
+        <p class="links"><a href="https://github.com/myltiplex1/eeg-sleep-monitor">Recorder code and circuit</a> <a href="https://github.com/myltiplex1/NeuroNap">App code</a> <a href="https://timflash-neuronap.hf.space/">Try NeuroNap</a></p>
+      </header>
+      <article>
+        <div class="main-shot">
+          <img src="../media/eeg-recorder.jpg" width="1200" height="907" alt="The EEG recorder, a small white box with a battery and three colored electrodes">
+        </div>
+        <div class="story">
+          <div>
+            <h2>The problem</h2>
+            <p>Sleep studies usually take place in a clinic with expensive equipment. A recorder that costs less than 60 US dollars in parts could make it easier for students and researchers to study sleep outside the clinic.</p>
+            <p>The hard part is that brain signals measured on the skin are extremely small, usually less than one ten-thousandth of a volt.</p>
+            <h2>How it works</h2>
+            <ol class="steps">
+              <li><strong>Measure the signal</strong>Three electrodes on the forehead and behind the ear pick up the activity of the brain.</li>
+              <li><strong>Amplify and filter it</strong>The circuit I designed makes the signal about 15,000 times larger and removes the slow drift and fast noise around it.</li>
+              <li><strong>Save it</strong>An ESP32 records the signal 256 times per second and stores it on a memory card.</li>
+              <li><strong>Find the sleep stages</strong>NeuroNap cleans the recording and uses YASA, an open-source sleep analysis tool, to label every 30 seconds with a sleep stage.</li>
+              <li><strong>Explain the results</strong>A language model turns the charts into a plain explanation, with the help of a small library of reference material.</li>
+            </ol>
+            <h2>What it can't do yet</h2>
+            <p>The recorder uses a single channel, while clinical sleep studies use several. It is meant for research and learning, and it cannot replace a clinical sleep study.</p>
+          </div>
+          <dl class="facts">
+            <div><dt>My role</dt><dd>Circuit design, embedded software and the NeuroNap app</dd></div>
+            <div><dt>Paper</dt><dd>Published in the Ife Journal of Information and Communication Technology, vol. 8, 2024</dd></div>
+            <div><dt>Hardware</dt><dd>ESP32, AD8232, MCP602, memory card</dd></div>
+            <div><dt>Software</dt><dd>C++, Python, Gradio, YASA</dd></div>
+          </dl>
+        </div>
+        
+        <div class="gallery">
+          <figure>
+            <img src="../media/neuronap.jpg" width="1500" height="758" alt="NeuroNap with the cleaned signal on the left and the stages of sleep on the right" loading="lazy">
+            <figcaption>NeuroNap with the cleaned signal on the left and the stages of sleep on the right</figcaption>
+          </figure>
+          <figure>
+            <img src="../media/eeg-diagram.jpg" width="615" height="680" alt="How the recorder and the app fit together" loading="lazy">
+            <figcaption>How the recorder and the app fit together</figcaption>
+          </figure>
+        </div>
+
+      </article>
+      <p class="next">Next project<br><a href="self-driving-car.html">Road sign and lane detection for a self-driving car</a></p>
+    </div>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p>I am happy to talk about research, work or a project you have in mind.</p>
+      <a class="mail" href="mailto:timflash111@gmail.com">timflash111@gmail.com</a>
+      <p class="links"><a href="https://github.com/myltiplex1">GitHub</a> <a href="https://www.linkedin.com/in/enoch-soyinka-8a7454208">LinkedIn</a> <a href="../Enoch_Soyinka_CV.pdf">Download my CV</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script src="../demos.js"></script>
+</body>
+</html>

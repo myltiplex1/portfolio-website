@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FruitSort, a robotic arm that sorts fruit | Enoch Soyinka</title>
+  <meta name="description" content="FruitSort is a robotic arm that finds apples, bananas and oranges with a camera, picks them up and puts each type in its own place.">
+  <meta property="og:title" content="FruitSort, a robotic arm that sorts fruit | Enoch Soyinka">
+  <meta property="og:description" content="FruitSort is a robotic arm that finds apples, bananas and oranges with a camera, picks them up and puts each type in its own place.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://enoch-soyinka.vercel.app/projects/fruitsort.html">
+  <meta property="og:image" content="https://enoch-soyinka.vercel.app/media/fruitsort.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313234a'/%3E%3Cpath d='M4 17h6l2-7 4 14 3-10 2 3h7' fill='none' stroke='%23f2b765' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; }
+    catch (e) { document.documentElement.dataset.theme = "light"; }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="../index.html">Enoch Soyinka</a>
+      <nav aria-label="Main">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#papers">Papers</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme" type="button">Dark mode</button>
+    </div>
+  </header>
+
+  <main id="main" class="project">
+    <div class="wrap">
+      <header>
+        <a href="../index.html#projects">All projects</a>
+        <h1>FruitSort, a robotic arm that sorts fruit</h1>
+        <p class="lead">FruitSort is a robotic arm that finds apples, bananas and oranges with a camera, picks them up and puts each type in its own place.</p>
+        <p class="links"><a href="https://github.com/myltiplex1/FruitSort">Code</a> <a href="https://vimeo.com/1116588705">Full video</a></p>
+      </header>
+      <article>
+        <div class="main-shot video">
+          <video src="../media/fruitsort.mp4" poster="../media/fruitsort.jpg" width="600" height="750" muted loop playsinline preload="none" aria-label="The robotic arm picking up an orange and a banana"></video>
+            <button class="pause" type="button">Play</button>
+        </div>
+        <div class="story">
+          <div>
+            <h2>The problem</h2>
+            <p>Sorting is repetitive work, and most machines that do it are built for large factories. I wanted to understand every step that lets a robot go from seeing an object to picking it up, using an ordinary webcam and a small arm.</p>
+            <h2>How it works</h2>
+            <ol class="steps">
+              <li><strong>Find the fruit</strong>A webcam looks down at the table, and a detector that I trained finds each fruit and its type.</li>
+              <li><strong>Turn pixels into positions</strong>A calibration step links points in the camera image to real positions on the table.</li>
+              <li><strong>Work out the joint angles</strong>The arm has to reach each position, so I wrote the inverse kinematics that calculate the angle of every joint.</li>
+              <li><strong>Pick and place</strong>The computer sends the angles to an Arduino, which moves the motors to grip the fruit and carry it to the place for its type.</li>
+            </ol>
+            <h2>What it can't do yet</h2>
+            <p>The system knows only three types of fruit, and it has to be calibrated again whenever the camera or the arm is moved.</p>
+          </div>
+          <dl class="facts">
+            <div><dt>My role</dt><dd>I trained the detector, wrote the inverse kinematics and control code, and built the power circuit</dd></div>
+            <div><dt>Robotic arm</dt><dd>Lent to me by one of my lecturers</dd></div>
+            <div><dt>Hardware</dt><dd>Robotic arm with four joints, Arduino, servo shield, webcam</dd></div>
+            <div><dt>Software</dt><dd>Python, YOLOv5, OpenCV, Arduino C++</dd></div>
+          </dl>
+        </div>
+        <div class="demo boxed" data-demo="arm" data-base="../"></div>
+
+      </article>
+      <p class="next">Next project<br><a href="eeg-sleep-monitor.html">Portable EEG recorder for sleep monitoring</a></p>
+    </div>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p>I am happy to talk about research, work or a project you have in mind.</p>
+      <a class="mail" href="mailto:timflash111@gmail.com">timflash111@gmail.com</a>
+      <p class="links"><a href="https://github.com/myltiplex1">GitHub</a> <a href="https://www.linkedin.com/in/enoch-soyinka-8a7454208">LinkedIn</a> <a href="../Enoch_Soyinka_CV.pdf">Download my CV</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script src="../demos.js"></script>
+</body>
+</html>

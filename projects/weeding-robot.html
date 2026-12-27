@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maize and weed detection for a weeding robot | Enoch Soyinka</title>
+  <meta name="description" content="I developed the vision system for my team's low-cost weeding robot. It tells maize apart from weeds on a Raspberry Pi and keeps the robot from harming the crop.">
+  <meta property="og:title" content="Maize and weed detection for a weeding robot | Enoch Soyinka">
+  <meta property="og:description" content="I developed the vision system for my team's low-cost weeding robot. It tells maize apart from weeds on a Raspberry Pi and keeps the robot from harming the crop.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://enoch-soyinka.vercel.app/projects/weeding-robot.html">
+  <meta property="og:image" content="https://enoch-soyinka.vercel.app/media/weeding-plan.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313234a'/%3E%3Cpath d='M4 17h6l2-7 4 14 3-10 2 3h7' fill='none' stroke='%23f2b765' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; }
+    catch (e) { document.documentElement.dataset.theme = "light"; }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="../index.html">Enoch Soyinka</a>
+      <nav aria-label="Main">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#papers">Papers</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme" type="button">Dark mode</button>
+    </div>
+  </header>
+
+  <main id="main" class="project">
+    <div class="wrap">
+      <header>
+        <a href="../index.html#projects">All projects</a>
+        <h1>Maize and weed detection for a weeding robot</h1>
+        <p class="lead">I developed the vision system for my team's low-cost weeding robot. It tells maize apart from weeds on a Raspberry Pi and keeps the robot from harming the crop.</p>
+        <p class="links"><a href="https://github.com/myltiplex1/maize-weed-detector">Detector code</a> <a href="https://maize-weed-detector-lcx64etcepujvmxuefcbnp.streamlit.app/">Try the detector</a> <a href="https://github.com/myltiplex1/weedguard">WeedGuard code</a></p>
+      </header>
+      <article>
+        <div class="main-shot">
+          <img src="../media/weeding-plan.jpg" width="900" height="676" alt="A row of maize from above, with the maize boxed in green, weeds to remove in red and weeds that are too close in orange">
+        </div>
+        <div class="story">
+          <div>
+            <h2>The problem</h2>
+            <p>Weeding by hand takes a lot of time and labor. A robot could help, but a mistake is costly, because a maize plant that is taken for a weed would be destroyed. Most public images of crops and weeds also come from fields that look very different from Nigerian farms.</p>
+            <h2>How it works</h2>
+            <ol class="steps">
+              <li><strong>Gather images</strong>I combined 7,308 images from five public datasets, including one collected on farms in Nigeria.</li>
+              <li><strong>Train the detector</strong>I trained small YOLO models that can run without an expensive computer.</li>
+              <li><strong>Make it fit the robot</strong>The model was converted for the Raspberry Pi 4, where it processes about seven images per second.</li>
+              <li><strong>Protect the maize</strong>Every maize plant gets a safety zone around it. Any weed that touches the zone is left alone, even when the detector is confident.</li>
+              <li><strong>Keep a person in charge</strong>In WeedGuard, an AI agent can plan the weeding, but nothing is removed until a person approves the plan with a code.</li>
+            </ol>
+            <h2>What it can't do yet</h2>
+            <p>The robot currently uses an LED in place of a laser, and WeedGuard runs on a simulated farm. The detector also finds maize more reliably than weeds, especially in Nigerian fields, so more local images are needed.</p>
+          </div>
+          <dl class="facts">
+            <div><dt>My role</dt><dd>Dataset, detector, crop protection logic and WeedGuard</dd></div>
+            <div><dt>Hardware</dt><dd>Raspberry Pi 4 and its camera, on a robot built by my team</dd></div>
+            <div><dt>Software</dt><dd>Python, YOLO, NCNN, Streamlit</dd></div>
+          </dl>
+        </div>
+        <div class="demo boxed" data-demo="weeds" data-base="../"></div>
+
+        <div class="gallery">
+          <figure>
+            <img src="../media/maize-field.jpg" width="640" height="360" alt="A field in Niger State, Nigeria, from one of the datasets I used. Fields like this are much harder for the detector. Photo: Olaniyi et al., 2023, CC BY 4.0." loading="lazy">
+            <figcaption>A field in Niger State, Nigeria, from one of the datasets I used. Fields like this are much harder for the detector. Photo: Olaniyi et al., 2023, CC BY 4.0.</figcaption>
+          </figure>
+        </div>
+
+      </article>
+      <p class="next">Next project<br><a href="self-tuning-tank.html">Self-tuning controller for a water tank</a></p>
+    </div>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p>I am happy to talk about research, work or a project you have in mind.</p>
+      <a class="mail" href="mailto:timflash111@gmail.com">timflash111@gmail.com</a>
+      <p class="links"><a href="https://github.com/myltiplex1">GitHub</a> <a href="https://www.linkedin.com/in/enoch-soyinka-8a7454208">LinkedIn</a> <a href="../Enoch_Soyinka_CV.pdf">Download my CV</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script src="../demos.js"></script>
+</body>
+</html>

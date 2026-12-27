@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-tuning controller for a water tank | Enoch Soyinka</title>
+  <meta name="description" content="A controller that works well today can become a poor one when the equipment changes. For this project I built a controller that notices the change and retunes itself, using a simulated water tank.">
+  <meta property="og:title" content="Self-tuning controller for a water tank | Enoch Soyinka">
+  <meta property="og:description" content="A controller that works well today can become a poor one when the equipment changes. For this project I built a controller that notices the change and retunes itself, using a simulated water tank.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://enoch-soyinka.vercel.app/projects/self-tuning-tank.html">
+  <meta property="og:image" content="https://enoch-soyinka.vercel.app/media/tank-result.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313234a'/%3E%3Cpath d='M4 17h6l2-7 4 14 3-10 2 3h7' fill='none' stroke='%23f2b765' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; }
+    catch (e) { document.documentElement.dataset.theme = "light"; }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="../index.html">Enoch Soyinka</a>
+      <nav aria-label="Main">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#papers">Papers</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme" type="button">Dark mode</button>
+    </div>
+  </header>
+
+  <main id="main" class="project">
+    <div class="wrap">
+      <header>
+        <a href="../index.html#projects">All projects</a>
+        <h1>Self-tuning controller for a water tank</h1>
+        <p class="lead">A controller that works well today can become a poor one when the equipment changes. For this project I built a controller that notices the change and retunes itself, using a simulated water tank.</p>
+        
+      </header>
+      <article>
+        <div class="main-shot tall chart">
+          <img src="../media/tank-result.jpg" width="1372" height="1070" alt="Two charts from my report, with the water level following its target and the flow of water into the tank">
+        </div>
+        <div class="story">
+          <div>
+            <h2>The problem</h2>
+            <p>The water level in a tank changes at a speed that depends on the size of the tank and how fast the water leaves it. A controller needs a model of this behavior, but the exact values are often unknown and can change over time.</p>
+            <p>I wanted to find the model from measurements alone, then keep it up to date while the tank was running.</p>
+            <h2>How it works</h2>
+            <ol class="steps">
+              <li><strong>Build the tank</strong>I modeled the tank in Simulink, including the way water leaves faster when the level is higher.</li>
+              <li><strong>Test it</strong>I switched the inflow between two values in a random-looking pattern and recorded how the level responded, with noise added to the measurements.</li>
+              <li><strong>Find a model</strong>I cleaned the data, fitted three types of model and tested them on data they had not seen. I chose the output-error model because it had the best fit and needed fewer parameters than the one that came second.</li>
+              <li><strong>Keep learning</strong>A method called recursive least squares updates the model with every new measurement.</li>
+              <li><strong>Retune</strong>The controller is redesigned from the latest model at every step, so it follows the tank as it changes.</li>
+            </ol>
+            <h2>What I found</h2>
+            <p>I increased the area of the tank by 60% during a run to see how each controller would cope. With the self-tuning controller, the water level ended 1.2 cm from its target. The same controller without learning ended 4.4 cm away.</p>
+            <p>A simple PI controller did even better in this test, because it settled faster and ended within 0.2 cm of the target. It keeps correcting for as long as any error remains, but the self-tuning controller has to learn the tank again after each change. All of this was done in simulation.</p>
+          </div>
+          <dl class="facts">
+            <div><dt>My role</dt><dd>Individual project</dd></div>
+            <div><dt>Course</dt><dd>System Identification and Adaptive Control</dd></div>
+            <div><dt>Methods</dt><dd>ARX, ARMAX and output-error models, recursive least squares, pole placement</dd></div>
+            <div><dt>Software</dt><dd>MATLAB and Simulink</dd></div>
+          </dl>
+        </div>
+        <div class="demo boxed" data-demo="tank" data-base="../"></div>
+
+        <div class="gallery">
+          <figure>
+            <img src="../media/tank-models.jpg" width="1400" height="1125" alt="The three models and the noisy measurements they were tested on, with the output-error model (OE) in green" loading="lazy">
+            <figcaption>The three models and the noisy measurements they were tested on, with the output-error model (OE) in green</figcaption>
+          </figure>
+          <figure>
+            <img src="../media/tank-comparison.jpg" width="1400" height="1192" alt="The same test with the self-tuning controller at the top, the version that does not learn in the middle, and a PI controller at the bottom" loading="lazy">
+            <figcaption>The same test with the self-tuning controller at the top, the version that does not learn in the middle, and a PI controller at the bottom</figcaption>
+          </figure>
+        </div>
+
+      </article>
+      <p class="next">Next project<br><a href="cardiopulse.html">CardioPulse, a wearable digital stethoscope</a></p>
+    </div>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p>I am happy to talk about research, work or a project you have in mind.</p>
+      <a class="mail" href="mailto:timflash111@gmail.com">timflash111@gmail.com</a>
+      <p class="links"><a href="https://github.com/myltiplex1">GitHub</a> <a href="https://www.linkedin.com/in/enoch-soyinka-8a7454208">LinkedIn</a> <a href="../Enoch_Soyinka_CV.pdf">Download my CV</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script src="../demos.js"></script>
+</body>
+</html>

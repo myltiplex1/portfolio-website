@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Road sign and lane detection for a self-driving car | Enoch Soyinka</title>
+  <meta name="description" content="My team took part in the 2025 Quanser ACC Self-Driving Car Competition with the QCar, a small self-driving car, in a virtual driving environment. I was responsible for how the car sees the road.">
+  <meta property="og:title" content="Road sign and lane detection for a self-driving car | Enoch Soyinka">
+  <meta property="og:description" content="My team took part in the 2025 Quanser ACC Self-Driving Car Competition with the QCar, a small self-driving car, in a virtual driving environment. I was responsible for how the car sees the road.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://enoch-soyinka.vercel.app/projects/self-driving-car.html">
+  <meta property="og:image" content="https://enoch-soyinka.vercel.app/media/qcar-signs.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313234a'/%3E%3Cpath d='M4 17h6l2-7 4 14 3-10 2 3h7' fill='none' stroke='%23f2b765' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; }
+    catch (e) { document.documentElement.dataset.theme = "light"; }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="../index.html">Enoch Soyinka</a>
+      <nav aria-label="Main">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#papers">Papers</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme" type="button">Dark mode</button>
+    </div>
+  </header>
+
+  <main id="main" class="project">
+    <div class="wrap">
+      <header>
+        <a href="../index.html#projects">All projects</a>
+        <h1>Road sign and lane detection for a self-driving car</h1>
+        <p class="lead">My team took part in the 2025 Quanser ACC Self-Driving Car Competition with the QCar, a small self-driving car, in a virtual driving environment. I was responsible for how the car sees the road.</p>
+        <p class="links"><a href="https://github.com/myltiplex1/QCar-YOLOv5-Perception-Framework">Object detection code</a> <a href="https://github.com/myltiplex1/QCar-Lane-Detection-Framework">Lane detection code</a></p>
+      </header>
+      <article>
+        <div class="main-shot tall">
+          <img src="../media/qcar-signs.jpg" width="1212" height="912" alt="Four views from the virtual car, with a pedestrian, a stop sign, a cone and a red traffic light marked by the detector">
+        </div>
+        <div class="story">
+          <div>
+            <h2>The problem</h2>
+            <p>A self-driving car has to notice signs, traffic lights, people and lane markings, and it has to do this fast enough to react. The same sign can also look very different depending on the distance and the angle.</p>
+            <h2>How it works</h2>
+            <ol class="steps">
+              <li><strong>Collect images</strong>I drove the virtual car around and collected and labeled more than 5,000 images from many angles and distances.</li>
+              <li><strong>Train the detector</strong>I trained a YOLOv5 model to find stop signs, yield signs, roundabout signs, traffic lights, cones and pedestrians.</li>
+              <li><strong>Keep the video smooth</strong>The detector runs in the background, so the camera feed does not freeze while the model is working.</li>
+              <li><strong>Follow the lane</strong>The software views the road as if from above, finds the lane lines and measures how far the car is from the center.</li>
+              <li><strong>Steer</strong>We tested several steering methods that use this information to keep the car on its path.</li>
+            </ol>
+            <h2>What it can't do yet</h2>
+            <p>Everything was tested in the simulator. A real road has different lighting, weather and wear, so the detector would need new images before it could be used on a physical car.</p>
+          </div>
+          <dl class="facts">
+            <div><dt>My role</dt><dd>Perception for the team</dd></div>
+            <div><dt>Competition</dt><dd>2025 Quanser ACC Self-Driving Car Competition</dd></div>
+            <div><dt>Environment</dt><dd>Quanser QLabs</dd></div>
+            <div><dt>Software</dt><dd>Python, YOLOv5, OpenCV, ONNX</dd></div>
+          </dl>
+        </div>
+        
+        <div class="gallery">
+          <figure>
+            <img src="../media/qcar-lane.jpg" width="624" height="477" alt="Lane detection. The orange outline is the lane that the software has found ahead of the car." loading="lazy">
+            <figcaption>Lane detection. The orange outline is the lane that the software has found ahead of the car.</figcaption>
+          </figure>
+          <figure>
+            <img src="../media/qcar-path.jpg" width="407" height="595" alt="A test drive around the virtual track. The planned path is green and the path of the car is red." loading="lazy">
+            <figcaption>A test drive around the virtual track. The planned path is green and the path of the car is red.</figcaption>
+          </figure>
+        </div>
+
+      </article>
+      <p class="next">Next project<br><a href="pulse-buddy.html">Pulse Buddy, a low-cost pulse monitor</a></p>
+    </div>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p>I am happy to talk about research, work or a project you have in mind.</p>
+      <a class="mail" href="mailto:timflash111@gmail.com">timflash111@gmail.com</a>
+      <p class="links"><a href="https://github.com/myltiplex1">GitHub</a> <a href="https://www.linkedin.com/in/enoch-soyinka-8a7454208">LinkedIn</a> <a href="../Enoch_Soyinka_CV.pdf">Download my CV</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script src="../demos.js"></script>
+</body>
+</html>

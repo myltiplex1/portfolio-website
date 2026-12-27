@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulse Buddy, a low-cost pulse monitor | Enoch Soyinka</title>
+  <meta name="description" content="Pulse Buddy measures the pulse with light and shows the waveform on a small screen. I built it with C. T. Suru and S. P. Olayiwola, and it is patented through Obafemi Awolowo University.">
+  <meta property="og:title" content="Pulse Buddy, a low-cost pulse monitor | Enoch Soyinka">
+  <meta property="og:description" content="Pulse Buddy measures the pulse with light and shows the waveform on a small screen. I built it with C. T. Suru and S. P. Olayiwola, and it is patented through Obafemi Awolowo University.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://enoch-soyinka.vercel.app/projects/pulse-buddy.html">
+  <meta property="og:image" content="https://enoch-soyinka.vercel.app/media/pulse-buddy.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313234a'/%3E%3Cpath d='M4 17h6l2-7 4 14 3-10 2 3h7' fill='none' stroke='%23f2b765' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; }
+    catch (e) { document.documentElement.dataset.theme = "light"; }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="../index.html">Enoch Soyinka</a>
+      <nav aria-label="Main">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#papers">Papers</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme" type="button">Dark mode</button>
+    </div>
+  </header>
+
+  <main id="main" class="project">
+    <div class="wrap">
+      <header>
+        <a href="../index.html#projects">All projects</a>
+        <h1>Pulse Buddy, a low-cost pulse monitor</h1>
+        <p class="lead">Pulse Buddy measures the pulse with light and shows the waveform on a small screen. I built it with C. T. Suru and S. P. Olayiwola, and it is patented through Obafemi Awolowo University.</p>
+        
+      </header>
+      <article>
+        <div class="main-shot video">
+          <video src="../media/pulse-buddy.mp4" poster="../media/pulse-buddy.jpg" width="800" height="600" muted loop playsinline preload="none" aria-label="Pulse Buddy measuring blood oxygen and then drawing the pulse on its screen"></video>
+            <button class="pause" type="button">Play</button>
+        </div>
+        <div class="story">
+          <div>
+            <h2>The problem</h2>
+            <p>Most pulse monitors hide everything inside one sealed chip, so students can see the final number but not how it was made. Commercial devices are also expensive for many schools and communities.</p>
+            <p>We built Pulse Buddy from separate parts for less than 15 US dollars, so that every stage of the signal can be seen and measured.</p>
+            <h2>How it works</h2>
+            <ol class="steps">
+              <li><strong>Shine light on the finger</strong>Blood absorbs light, so the amount that comes back changes slightly with every heartbeat. One version measures reflected light and the other measures light that passes through the finger.</li>
+              <li><strong>Amplify and filter</strong>The signal is very weak, so the circuit makes it about 150 times larger and keeps only the frequencies where a pulse is found.</li>
+              <li><strong>Calculate</strong>An Arduino Nano finds the beats and estimates the heart rate. The two versions also give estimates of blood oxygen and stress.</li>
+              <li><strong>Show the waveform</strong>The screen draws the pulse as it happens, together with the numbers.</li>
+            </ol>
+            <h2>What it can't do yet</h2>
+            <p>We have compared only the heart rate with commercial devices, on five volunteers. The blood oxygen and stress estimates have not been tested yet. Pulse Buddy is meant for teaching and research, and it is not a medical device.</p>
+          </div>
+          <dl class="facts">
+            <div><dt>My role</dt><dd>I designed the circuits that amplify and filter the signal, and simulated them before we built them</dd></div>
+            <div><dt>Team</dt><dd>C. T. Suru and S. P. Olayiwola</dd></div>
+            <div><dt>Patent</dt><dd>Through Obafemi Awolowo University</dd></div>
+            <div><dt>Hardware</dt><dd>Arduino Nano, MCP602 amplifier, LEDs, light sensors, color screen</dd></div>
+          </dl>
+        </div>
+        
+      </article>
+      <p class="next">Next project<br><a href="weeding-robot.html">Maize and weed detection for a weeding robot</a></p>
+    </div>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p>I am happy to talk about research, work or a project you have in mind.</p>
+      <a class="mail" href="mailto:timflash111@gmail.com">timflash111@gmail.com</a>
+      <p class="links"><a href="https://github.com/myltiplex1">GitHub</a> <a href="https://www.linkedin.com/in/enoch-soyinka-8a7454208">LinkedIn</a> <a href="../Enoch_Soyinka_CV.pdf">Download my CV</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script src="../demos.js"></script>
+</body>
+</html>
