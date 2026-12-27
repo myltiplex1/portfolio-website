@@ -38,15 +38,15 @@
   <main id="main">
     <div class="hero">
       <div class="wrap">
-        <h1>Enoch<br>Soyinka</h1>
-        <p>I am a First Class Electronic and Electrical Engineering graduate. I develop low-cost devices that measure signals from the body, and software that helps robots see and move.</p>
+        <h1>Enoch Soyinka</h1>
+        <p>I am a First Class Electronic and Electrical Engineering graduate. I develop low-cost embedded systems that acquire and process physiological signals, including biopotentials (ECG and EEG), heart sounds (PCG) and pulse waveforms (PPG). I also work on perception, control and machine learning for robotic systems.</p>
         <div class="actions">
           <a class="button" href="Enoch_Soyinka_CV.pdf">Download my CV</a>
           <a href="https://github.com/myltiplex1">GitHub</a>
           <a href="https://www.linkedin.com/in/enoch-soyinka-8a7454208">LinkedIn</a>
           <a href="mailto:timflash111@gmail.com">Email</a>
         </div>
-        <img src="media/enoch.jpg" width="1100" height="1010" alt="Enoch Soyinka in a navy suit, smiling">
+        <img src="media/enoch.jpg" width="1100" height="876" alt="Enoch Soyinka in a navy suit">
       </div>
     </div>
 
@@ -74,15 +74,15 @@
         <div class="about">
           <div>
             <p class="first">I work across electronics, embedded systems, machine learning and control, and I most enjoy projects that bring several of them together.</p>
-            <p>When I develop a health monitoring device, I usually work on all of it. I design the circuit, write the embedded software, process the signal and train the machine learning model that interprets it. I also enjoy making models small enough to run on low-power devices, which is known as TinyML.</p>
-            <p>My work with robots is mainly on perception and control, including object detection, lane detection, navigation with reinforcement learning and the design and tuning of controllers. I also fine-tune small language models for engineering tasks.</p>
-            <p>I am a very curious person, and I like to explore fields outside the ones I studied. When a project needs something I don't know yet, I learn it as I go, and this has given me a basic knowledge of many different areas. Analog circuit design for integrated chips is one of the areas I am still exploring.</p>
+            <p>When I develop a health monitoring device, I usually work on the full signal chain. I design the analog front end, write the firmware, filter the signal and train the machine learning model that classifies it. I also enjoy optimizing models to run on microcontrollers and small computers, which is known as TinyML and edge AI.</p>
+            <p>My work in robotics is mainly on perception and control. It covers object and lane detection, inverse kinematics, navigation with reinforcement learning, PID tuning and adaptive control. I also fine-tune small language models for engineering tasks.</p>
+            <p>I am a very curious person, and I like to explore fields outside the ones I studied. When a project needs something I don't know yet, I learn it as I go, and this has given me a basic knowledge of many different areas. Analog integrated circuit design is one of the areas I am still exploring.</p>
           </div>
           <div>
             <h3>Research interests</h3>
             <ul class="interests">
               <li>Biomedical instrumentation and wearable sensors</li>
-              <li>Machine learning for heart, brain and other body signals</li>
+              <li>Machine learning for ECG, EEG, PCG and other physiological signals</li>
               <li>Embedded systems and machine learning on small, low-power devices (TinyML and edge AI)</li>
               <li>Robot perception, navigation and reinforcement learning</li>
               <li>Control and cyber-physical systems, including learning-based and adaptive control</li>
@@ -111,63 +111,63 @@
           <article data-kind="health ai">
             <h3><a href="projects/cardiopulse.html">CardioPulse, a wearable digital stethoscope</a></h3>
             <div class="shot"><img src="media/cardiopulse.jpg" width="1200" height="909" alt="The CardioPulse prototype, a black box wired to a stethoscope chestpiece on a strap" loading="lazy"></div>
-            <p>CardioPulse listens to the heart from a strap on the chest and sends the sound to a computer, where a machine learning model classifies it on a live dashboard. I built it for my B.Sc. thesis.</p>
+            <p>CardioPulse records heart sounds (PCG) from a strap on the chest and streams them over Wi-Fi to a computer, where two neural networks classify them on a live dashboard. I built it for my B.Sc. thesis.</p>
             <p class="links"><a href="projects/cardiopulse.html">Read more</a> <a href="https://github.com/myltiplex1/CardioPulseV2">Code</a></p>
           </article>
           <article data-kind="robots">
             <h3><a href="projects/fruitsort.html">FruitSort, a robotic arm that sorts fruit</a></h3>
             <div class="shot"><video src="media/fruitsort.mp4" poster="media/fruitsort.jpg" width="600" height="750" muted loop playsinline preload="none" aria-label="The robotic arm picking up an orange and a banana"></video>
             <button class="pause" type="button">Play</button></div>
-            <p>The arm finds fruit with a camera, works out how to reach it and sorts it by type. I trained the detector, wrote the code that calculates the joint angles and built the power circuit.</p>
+            <p>The arm detects fruit with a YOLOv5 model, uses inverse kinematics to reach it and sorts it by type. I trained the detector, wrote the kinematics and control code, and built the power circuit.</p>
             <p class="links"><a href="projects/fruitsort.html">Read more</a> <a href="https://github.com/myltiplex1/FruitSort">Code</a> <a href="https://vimeo.com/1116588705">Full video</a></p>
           </article>
           <article data-kind="health circuits">
             <h3><a href="projects/eeg-sleep-monitor.html">Portable EEG recorder for sleep monitoring</a></h3>
             <div class="shot"><img src="media/eeg-recorder.jpg" width="1200" height="907" alt="The EEG recorder, a small white box with a battery and three colored electrodes" loading="lazy"></div>
-            <p>This recorder picks up brain signals during sleep and saves them to a memory card. I designed the circuit that amplifies and filters the signal, and the parts cost less than 60 US dollars.</p>
+            <p>This single-channel recorder measures EEG during sleep and saves it to a memory card. I designed the analog front end that amplifies and filters the signal, and the parts cost less than 60 US dollars.</p>
             <p class="links"><a href="projects/eeg-sleep-monitor.html">Read more</a> <a href="https://github.com/myltiplex1/eeg-sleep-monitor">Code</a></p>
           </article>
           <article data-kind="robots ai">
             <h3><a href="projects/self-driving-car.html">Road sign and lane detection for a self-driving car</a></h3>
             <div class="shot"><img src="media/qcar-signs.jpg" width="1212" height="912" alt="Four views from the virtual car, with a pedestrian, a stop sign, a cone and a red traffic light marked by the detector" loading="lazy"></div>
-            <p>I was responsible for perception when my team took part in the 2025 Quanser ACC Self-Driving Car Competition. The software detects signs, traffic lights, cones and pedestrians, and follows the lane.</p>
+            <p>I was responsible for perception when my team took part in the 2025 Quanser ACC Self-Driving Car Competition. The software uses YOLOv5 to detect signs, traffic lights, cones and pedestrians, and computer vision to follow the lane.</p>
             <p class="links"><a href="projects/self-driving-car.html">Read more</a> <a href="https://github.com/myltiplex1/QCar-YOLOv5-Perception-Framework">Detection code</a> <a href="https://github.com/myltiplex1/QCar-Lane-Detection-Framework">Lane code</a></p>
           </article>
           <article data-kind="health circuits">
             <h3><a href="projects/pulse-buddy.html">Pulse Buddy, a low-cost pulse monitor</a></h3>
             <div class="shot"><video src="media/pulse-buddy.mp4" poster="media/pulse-buddy.jpg" width="800" height="600" muted loop playsinline preload="none" aria-label="Pulse Buddy measuring blood oxygen and then drawing the pulse on its screen"></video>
             <button class="pause" type="button">Play</button></div>
-            <p>I built Pulse Buddy with C. T. Suru and S. P. Olayiwola from separate optical parts and our own circuits, for less than 15 US dollars. It is patented through our university.</p>
+            <p>Pulse Buddy measures the pulse optically (PPG) with separate parts and our own analog front end, for less than 15 US dollars. I built it with C. T. Suru and S. P. Olayiwola, and it is patented through our university.</p>
             <p class="links"><a href="projects/pulse-buddy.html">Read more</a></p>
           </article>
           <article data-kind="robots ai">
             <h3><a href="projects/weeding-robot.html">Maize and weed detection for a weeding robot</a></h3>
             <div class="shot"><img src="media/weeding-plan.jpg" width="900" height="676" alt="A row of maize from above, with the maize boxed in green, weeds to remove in red and weeds that are too close in orange" loading="lazy"></div>
-            <p>I developed the vision system for my team's weeding robot, which tells maize apart from weeds on a Raspberry Pi. WeedGuard, which I built on top of it, lets an AI agent plan the weeding, but a person has to approve the plan first.</p>
+            <p>I developed the vision system for my team's weeding robot, which runs a YOLO model on a Raspberry Pi to tell maize apart from weeds. WeedGuard, which I built on top of it, lets an AI agent plan the weeding, but a person has to approve the plan first.</p>
             <p class="links"><a href="projects/weeding-robot.html">Read more</a> <a href="https://github.com/myltiplex1/maize-weed-detector">Detector code</a> <a href="https://github.com/myltiplex1/weedguard">WeedGuard code</a> <a href="https://maize-weed-detector-lcx64etcepujvmxuefcbnp.streamlit.app/">Try it</a></p>
           </article>
           <article data-kind="health ai">
             <h3>NeuroNap, an app that analyzes sleep recordings</h3>
             <div class="shot dark"><img src="media/neuronap.jpg" width="1500" height="758" alt="The NeuroNap app showing a filtered brain signal and a chart of sleep stages" loading="lazy"></div>
-            <p>NeuroNap cleans up a brain signal recording, estimates the stages of sleep and uses a language model to explain the results in plain language.</p>
+            <p>NeuroNap filters an EEG recording, estimates the stages of sleep and uses a language model to explain the results in plain language.</p>
             <p class="links"><a href="https://github.com/myltiplex1/NeuroNap">Code</a> <a href="https://timflash-neuronap.hf.space/">Try it</a></p>
           </article>
           <article data-kind="health circuits">
             <h3>Cuffless blood pressure monitor</h3>
             <div class="shot"><img src="media/blood-pressure.jpg" width="960" height="640" alt="The display of the prototype showing blood pressure and heart rate" loading="lazy"></div>
-            <p>This prototype estimates blood pressure without a cuff, using the time a pulse takes to travel from the heart to the finger. The whole calculation runs on a small ESP32 board.</p>
+            <p>This prototype estimates blood pressure from the pulse arrival time, which is the delay between the heartbeat in the ECG and the pulse in the PPG. The whole calculation runs on an ESP32.</p>
             
           </article>
           <article data-kind="ai">
             <h3>Vehicle recognition and gate access system</h3>
             <div class="shot whole"><img src="media/vehicle-access.jpg" width="890" height="597" alt="Block diagram of the system, from the camera to the printed QR code" loading="lazy"></div>
-            <p>This system reads the license plate, type and color of a vehicle on an NVIDIA Jetson Nano, then prints a QR code that is checked when the vehicle leaves.</p>
+            <p>This system runs deep learning models and optical character recognition on an NVIDIA Jetson Nano to read the license plate, type and color of a vehicle. It then prints an encrypted QR code that is checked when the vehicle leaves.</p>
             <p class="links"><a href="https://github.com/myltiplex1/SVRACS">Code</a></p>
           </article>
           <article data-kind="robots">
             <h3><a href="projects/self-tuning-tank.html">Self-tuning controller for a water tank</a></h3>
             <div class="shot whole"><img src="media/tank-result.jpg" width="1372" height="1070" alt="Two charts from my report, with the water level following its target and the flow of water into the tank" loading="lazy"></div>
-            <p>I measured how a simulated water tank behaves, built models of it from the data, and designed a controller that updates itself when the tank changes. This was my system identification and adaptive control project.</p>
+            <p>I identified models of a simulated water tank from test data, then designed an adaptive controller that retunes itself when the tank changes. This was my system identification and adaptive control project.</p>
             <p class="links"><a href="projects/self-tuning-tank.html">Read more</a> <a href="#try" data-open="tab-tank">Try it</a></p>
           </article>
           <article data-kind="ai robots">
@@ -184,7 +184,7 @@
                 <path d="M70 420H110" stroke="#1f45b8" stroke-width="5"/><text x="122" y="427">Good tuning, settles smoothly</text>
               </g>
             </svg></div>
-            <p>I fine-tuned a small language model to suggest what is wrong with the tuning of a controller. Simple hand-written rules still did better in my tests, so the demo shows both answers side by side.</p>
+            <p>I fine-tuned Gemma 3 1B, a small language model, with LoRA to diagnose tuning faults in PID controllers. Simple hand-written rules still did better in my tests, so the demo shows both answers side by side.</p>
             <p class="links"><a href="#try" data-open="tab-tune">Tune a controller</a> <a href="https://github.com/myltiplex1/pid-tuning-doctor">Code</a> <a href="https://huggingface.co/spaces/timflash/pid-tuning-doctor">Try it</a></p>
           </article>
           <article data-kind="ai">
@@ -201,19 +201,19 @@
                 <g font-weight="700"><text x="300" y="199">SnO₂</text><text x="300" y="259">Tin chloride</text><text x="300" y="319">180 °C</text><text x="300" y="379">12 hours</text></g>
               </g>
             </svg></div>
-            <p>Synthex reads research papers on nanomaterials and extracts the conditions used to make them. It won second place at IngeniumSTEM Spring Hacks 2025.</p>
+            <p>Synthex uses a language model with retrieval to extract synthesis conditions from research papers on nanomaterials. It won second place at IngeniumSTEM Spring Hacks 2025.</p>
             <p class="links"><a href="https://github.com/myltiplex1/Synthex">Code</a></p>
           </article>
           <article data-kind="circuits health">
-            <h3>Amplifier chip for signals from the body</h3>
+            <h3>Biopotential amplifier chip</h3>
             <div class="shot whole"><img src="media/chip-schematic.jpg" width="1487" height="769" alt="Circuit schematic of the amplifier" loading="lazy"></div>
-            <p>I designed and simulated this amplifier in SkyWater 130 nm technology. It was accepted as a valid solution in the IEEE Solid-State Circuits Society IC Design Contest 2026.</p>
+            <p>I designed and simulated this biopotential amplifier in SkyWater 130 nm CMOS technology. It was accepted as a valid solution in the IEEE Solid-State Circuits Society IC Design Contest 2026.</p>
             
           </article>
           <article data-kind="circuits robots">
             <h3>Tracking unit for an electric shuttle bus</h3>
             <div class="shot whole"><img src="media/bus-unit.jpg" width="629" height="433" alt="Block diagram of the unit, from the battery data to the web app" loading="lazy"></div>
-            <p>I designed this unit to read the battery data of an electric shuttle bus and report the battery level and location over a mobile network.</p>
+            <p>I designed this STM32 unit to read the battery data of an electric shuttle bus over CAN, then report the state of charge and location over 4G.</p>
             
           </article>
           <article data-kind="circuits">
@@ -266,7 +266,7 @@
             <dd>
               <h3>Student Research Intern</h3>
               <p class="place">Semiconductor Research Group, Obafemi Awolowo University</p>
-              <p>I design low-cost devices for health monitoring, taking each one from the first circuit to a working prototype. So far these include a digital stethoscope, an EEG sleep recorder that led to my first published paper, and a cuffless blood pressure monitor. I have also built computer vision systems that recognize vehicles, faces and fruit, and some of them run on a small computer called the Jetson Nano.</p>
+              <p>I design low-cost devices for health monitoring, taking each one from the analog front end and firmware to a working prototype. So far these include a digital stethoscope, an EEG sleep recorder that led to my first published paper, and a cuffless blood pressure monitor. I have also built computer vision systems that recognize vehicles, faces and fruit, and some of them run on a small computer called the Jetson Nano.</p>
             </dd>
           </div>
           <div>
@@ -274,7 +274,7 @@
             <dd>
               <h3>Robotics Engineering Intern</h3>
               <p class="place">ACE Quanser Lab, Obafemi Awolowo University</p>
-              <p>I work with the robotic arm, self-driving car and motor control kits that the lab uses for teaching and research. I helped to install and calibrate them, and I now train new interns to use them. My own projects there include a robotic arm controlled by hand gestures, controllers for a servo motor and a two-propeller flight system, and the perception software for our entry in a self-driving car competition.</p>
+              <p>I work with the robotic arm, self-driving car and motor control kits that the lab uses for teaching and research. I helped to install and calibrate them, and I now train new interns to use them. My own projects there include a robotic arm controlled by hand gestures, PI and PD controllers for a servo motor and a two-propeller flight system, and the perception software for our entry in a self-driving car competition.</p>
             </dd>
           </div>
         </dl>
